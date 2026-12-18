@@ -1,0 +1,184 @@
+/* Design tokens: one palette for the whole product — storefront, cart,
+   checkout and merchant dashboard all read from these variables, so the
+   app can be re-themed from this file alone. Warm coral primary with a
+   peach accent; neutrals are warm-tinted to match. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: 255 255 255;
+  --color-surface: 255 249 246;
+  --color-canvas: 253 247 243;
+  --color-text: 28 21 18;
+  --color-muted: 138 116 107;
+  --color-primary: 234 88 44;
+  --color-accent: 255 164 122;
+  --color-warning: 217 119 6;
+  --color-danger: 220 38 38;
+  --color-border: 243 228 219;
+  --color-sidebar: 32 22 19;
+  --color-sidebar-hover: 51 36 31;
+  --color-sidebar-text: 253 246 242;
+  --color-sidebar-muted: 176 150 140;
+}
+
+.dark {
+  --color-bg: 26 18 16;
+  --color-surface: 38 27 24;
+  --color-canvas: 20 14 12;
+  --color-text: 250 240 235;
+  --color-muted: 176 150 140;
+  --color-primary: 255 122 82;
+  --color-accent: 255 190 156;
+  --color-warning: 251 191 36;
+  --color-danger: 248 113 113;
+  --color-border: 62 45 40;
+  --color-sidebar: 16 11 9;
+  --color-sidebar-hover: 38 27 24;
+  --color-sidebar-text: 250 240 235;
+  --color-sidebar-muted: 176 150 140;
+}
+
+/* Alternate color palettes, selected via [data-theme] on <html>. Each has a
+   light variant (plain selector) and a dark variant (combined with .dark),
+   so toggling dark mode always stays within the chosen palette. */
+[data-theme='ocean'] {
+  --color-bg: 255 255 255;
+  --color-surface: 240 249 255;
+  --color-canvas: 236 246 255;
+  --color-text: 15 23 42;
+  --color-muted: 100 116 139;
+  --color-primary: 37 99 235;
+  --color-accent: 56 189 248;
+  --color-warning: 217 119 6;
+  --color-danger: 220 38 38;
+  --color-border: 219 234 254;
+  --color-sidebar: 15 23 42;
+  --color-sidebar-hover: 30 41 59;
+  --color-sidebar-text: 241 245 249;
+  --color-sidebar-muted: 148 163 184;
+}
+
+[data-theme='ocean'].dark {
+  --color-bg: 8 15 26;
+  --color-surface: 15 23 42;
+  --color-canvas: 6 11 20;
+  --color-text: 226 232 240;
+  --color-muted: 148 163 184;
+  --color-primary: 59 130 246;
+  --color-accent: 125 211 252;
+  --color-warning: 251 191 36;
+  --color-danger: 248 113 113;
+  --color-border: 30 41 59;
+  --color-sidebar: 6 11 20;
+  --color-sidebar-hover: 15 23 42;
+  --color-sidebar-text: 226 232 240;
+  --color-sidebar-muted: 148 163 184;
+}
+
+[data-theme='forest'] {
+  --color-bg: 255 255 255;
+  --color-surface: 240 253 244;
+  --color-canvas: 236 250 240;
+  --color-text: 20 30 23;
+  --color-muted: 100 125 105;
+  --color-primary: 5 150 105;
+  --color-accent: 110 231 183;
+  --color-warning: 217 119 6;
+  --color-danger: 220 38 38;
+  --color-border: 220 240 225;
+  --color-sidebar: 14 30 22;
+  --color-sidebar-hover: 25 46 34;
+  --color-sidebar-text: 236 250 240;
+  --color-sidebar-muted: 150 180 160;
+}
+
+[data-theme='forest'].dark {
+  --color-bg: 12 22 16;
+  --color-surface: 20 36 26;
+  --color-canvas: 8 16 11;
+  --color-text: 230 245 235;
+  --color-muted: 150 180 160;
+  --color-primary: 52 211 153;
+  --color-accent: 167 243 208;
+  --color-warning: 251 191 36;
+  --color-danger: 248 113 113;
+  --color-border: 36 58 44;
+  --color-sidebar: 8 16 11;
+  --color-sidebar-hover: 20 36 26;
+  --color-sidebar-text: 230 245 235;
+  --color-sidebar-muted: 150 180 160;
+}
+
+[data-theme='violet'] {
+  --color-bg: 255 255 255;
+  --color-surface: 248 245 255;
+  --color-canvas: 245 241 255;
+  --color-text: 26 21 36;
+  --color-muted: 120 108 140;
+  --color-primary: 124 58 237;
+  --color-accent: 196 162 255;
+  --color-warning: 217 119 6;
+  --color-danger: 220 38 38;
+  --color-border: 231 220 253;
+  --color-sidebar: 28 20 46;
+  --color-sidebar-hover: 45 32 68;
+  --color-sidebar-text: 245 241 255;
+  --color-sidebar-muted: 170 155 195;
+}
+
+[data-theme='violet'].dark {
+  --color-bg: 20 15 32;
+  --color-surface: 32 24 48;
+  --color-canvas: 14 10 24;
+  --color-text: 240 235 250;
+  --color-muted: 170 155 195;
+  --color-primary: 167 139 250;
+  --color-accent: 216 190 255;
+  --color-warning: 251 191 36;
+  --color-danger: 248 113 113;
+  --color-border: 55 42 78;
+  --color-sidebar: 14 10 24;
+  --color-sidebar-hover: 32 24 48;
+  --color-sidebar-text: 240 235 250;
+  --color-sidebar-muted: 170 155 195;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text antialiased transition-colors duration-200;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer utilities {
+  /* Entry animation shared by toasts, panels and list reveals. */
+  @keyframes shopverse-rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-rise {
+    animation: shopverse-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-rise {
+      animation: none;
+    }
+  }
+}
+

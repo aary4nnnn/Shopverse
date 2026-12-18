@@ -1,0 +1,275 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background-color: rgb(var(--color-primary) / 0.25);
+}
+
+/* Thin, theme-aware scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--color-border));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--color-primary) / 0.5);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out both;
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(20px, -30px) scale(1.1);
+  }
+  66% {
+    transform: translate(-15px, 15px) scale(0.95);
+  }
+}
+
+.animate-blob {
+  animation: blob 14s infinite ease-in-out;
+}
+
+/* Keeps the dense filter strip from gaining a scrollbar gutter on overflow. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.25s ease-out both;
+}
+
+@keyframes banner-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-banner-in {
+  animation: banner-in 0.9s ease-out both;
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-route-in {
+  animation: route-in 0.35s ease-out both;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-in {
+  animation: card-in 0.45s ease-out both;
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.8);
+  }
+  65% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-badge-pop {
+  animation: badge-pop 0.26s ease-out both;
+}
+
+@keyframes cart-target-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--color-primary) / 0);
+    transform: scale(1);
+  }
+  45% {
+    box-shadow: 0 0 0 8px rgb(var(--color-primary) / 0.18);
+    transform: scale(1.08);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(var(--color-primary) / 0);
+    transform: scale(1);
+  }
+}
+
+.animate-cart-target-pulse {
+  animation: cart-target-pulse 0.26s ease-out both;
+}
+
+@keyframes icon-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-2px) scale(1.16);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-icon-bounce {
+  animation: icon-bounce 0.28s ease-out both;
+}
+
+@keyframes cart-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-cart-page-in {
+  animation: cart-page-in 0.72s ease-out both;
+}
+
+@keyframes cart-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-cart-line-in {
+  animation: cart-line-in 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cart-summary-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-cart-summary-in {
+  animation: cart-summary-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cart-total-glow {
+  0% {
+    background-color: transparent;
+  }
+  40% {
+    background-color: rgb(var(--color-primary) / 0.12);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-cart-total-glow {
+  animation: cart-total-glow 0.95s ease-in-out both;
+  border-radius: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-blob,
+  .animate-banner-in,
+  .animate-fade-in-up,
+  .animate-slide-down,
+  .animate-route-in,
+  .animate-card-in,
+  .animate-badge-pop,
+  .animate-cart-target-pulse,
+  .animate-icon-bounce,
+  .animate-cart-page-in,
+  .animate-cart-line-in,
+  .animate-cart-summary-in,
+  .animate-cart-total-glow {
+    animation: none;
+  }
+}
+
